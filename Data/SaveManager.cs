@@ -1,21 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Text.Json;
-using Zmeika.Data;
+using System.Xml.Serialization;
 
 namespace Zmeika.Data
 {
-    /// <summary>Сохранение и загрузка данных в JSON.</summary>
+    /// <summary>Сохранение и загрузка данных в XML.</summary>
     public static class SaveManager
     {
         private static readonly string FilePath =
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "snake_save.json");
-
-        private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "snake_save.xml");
 
         /// <summary>Загружает сохранение.</summary>
         /// <returns>Объект сохранения.</returns>
@@ -24,10 +17,18 @@ namespace Zmeika.Data
             try
             {
                 if (!File.Exists(FilePath)) return new SaveData();
-                string json = File.ReadAllText(FilePath);
-                return JsonSerializer.Deserialize<SaveData>(json, Options) ?? new SaveData();
+
+                using (var fs = new FileStream(FilePath, FileMode.Open))
+                {
+                    var serializer = new XmlSerializer(typeof(SaveData));
+                    var data = serializer.Deserialize(fs) as SaveData;
+                    return data ?? new SaveData();
+                }
             }
-            catch { return new SaveData(); }
+            catch
+            {
+                return new SaveData();
+            }
         }
 
         /// <summary>Сохраняет данные.</summary>
@@ -36,11 +37,16 @@ namespace Zmeika.Data
         {
             try
             {
-                string json = JsonSerializer.Serialize(data, Options);
-                File.WriteAllText(FilePath, json);
+                using (var fs = new FileStream(FilePath, FileMode.Create))
+                {
+                    var serializer = new XmlSerializer(typeof(SaveData));
+                    serializer.Serialize(fs, data);
+                }
             }
-            catch { /* тихо */ }
+            catch
+            {
+                /* тихо игнорируем ошибки записи */
+            }
         }
     }
-
 }

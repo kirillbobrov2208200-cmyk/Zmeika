@@ -10,7 +10,7 @@ namespace Zmeika.Core
     public class Snake
     {
         /// <summary>Сегменты тела (голова — первый).</summary>
-        public List<Cell> Body { get; } = new();
+        public List<Cell> Body { get; } = new List<Cell>();
 
         /// <summary>Текущее направление.</summary>
         public SnakeDirection Direction { get; private set; }

@@ -42,11 +42,11 @@ namespace Zmeika
             Show();
         }
 
-        private void btnLevel1_Click(object? sender, EventArgs e) => StartLevel(0);
-        private void btnLevel2_Click(object? sender, EventArgs e) => StartLevel(1);
-        private void btnLevel3_Click(object? sender, EventArgs e) => StartLevel(2);
+        private void btnLevel1_Click(object sender, EventArgs e) => StartLevel(0);
+        private void btnLevel2_Click(object sender, EventArgs e) => StartLevel(1);
+        private void btnLevel3_Click(object sender, EventArgs e) => StartLevel(2);
 
-        private void btnSettings_Click(object? sender, EventArgs e)
+        private void btnSettings_Click(object sender, EventArgs e)
         {
             var sf = new SettingsForm(_save);
             sf.ShowDialog();
@@ -54,6 +54,6 @@ namespace Zmeika
             RefreshLevels();
         }
 
-        private void btnExit_Click(object? sender, EventArgs e) => Close();
+        private void btnExit_Click(object sender, EventArgs e) => Close();
     }
 }
