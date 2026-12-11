@@ -30,14 +30,14 @@ namespace SnakeGame
             trackVolume.Enabled = chkSound.Checked;
         }
 
-        private void chkSound_CheckedChanged(object? sender, EventArgs e) => UpdateControlsState();
+        private void chkSound_CheckedChanged(object sender, EventArgs e) => UpdateControlsState();
 
-        private void trackVolume_Scroll(object? sender, EventArgs e)
+        private void trackVolume_Scroll(object sender, EventArgs e)
         {
             lblVol.Text = $"Громкость: {trackVolume.Value}%";
         }
 
-        private void btnSave_Click(object? sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             _save.Settings.SoundEnabled = chkSound.Checked;
             _save.Settings.Volume = trackVolume.Value / 100.0;
@@ -50,7 +50,7 @@ namespace SnakeGame
             Close();
         }
 
-        private void btnCancel_Click(object? sender, EventArgs e)
+        private void btnCancel_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;
             Close();

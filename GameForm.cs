@@ -14,7 +14,7 @@ namespace SnakeGame
         private readonly int _levelIndex;
         private readonly Level _level;
         private readonly SoundManager _sound;
-        private GameEngine _engine = null!;
+        private GameEngine _engine = null;
         private int _accum;
         private bool _paused;
 
@@ -27,7 +27,8 @@ namespace SnakeGame
             _save = save;
             _levelIndex = levelIndex;
             var levels = LevelFactory.CreateAll();
-            _level = levels[Math.Clamp(levelIndex, 0, levels.Count - 1)];
+            int safeIndex = Math.Max(0, Math.Min(levelIndex, levels.Count - 1));
+            _level = levels[safeIndex];
             _sound = new SoundManager(save);
             SetupEngine();
             lblInfo.Text = _level.Name;
@@ -52,7 +53,7 @@ namespace SnakeGame
             lblScore.Text = $"Счёт: {_engine.Score} / {_engine.TargetScore}";
         }
 
-        private void gameTimer_Tick(object? sender, EventArgs e)
+        private void gameTimer_Tick(object sender, EventArgs e)
         {
             if (_paused || _engine.GameOver || _engine.Win) return;
 
@@ -84,14 +85,31 @@ namespace SnakeGame
                 gamePanel.Invalidate();
                 return;
             }
-            SnakeDirection? dir = e.KeyCode switch
+            SnakeDirection? dir = null;
+            switch (e.KeyCode)
             {
-                Keys.Up or Keys.W => SnakeDirection.Up,
-                Keys.Down or Keys.S => SnakeDirection.Down,
-                Keys.Left or Keys.A => SnakeDirection.Left,
-                Keys.Right or Keys.D => SnakeDirection.Right,
-                _ => null
-            };
+                case Keys.Up:
+                case Keys.W:
+                    dir = SnakeDirection.Up;
+                    break;
+                case Keys.Down:
+                case Keys.S:
+                    dir = SnakeDirection.Down;
+                    break;
+                case Keys.Left:
+                case Keys.A:
+                    dir = SnakeDirection.Left;
+                    break;
+                case Keys.Right:
+                case Keys.D:
+                    dir = SnakeDirection.Right;
+                    break;
+            }
+
+            if (dir.HasValue && !_paused && _engine.SetDirection(dir.Value))
+            {
+                _sound.PlayTurn();
+            }
             if (dir.HasValue && !_paused && _engine.SetDirection(dir.Value))
                 _sound.PlayTurn();
         }
@@ -121,7 +139,7 @@ namespace SnakeGame
             gamePanel.Invalidate();
         }
 
-        private void gamePanel_Paint(object? sender, PaintEventArgs e)
+        private void gamePanel_Paint(object sender, PaintEventArgs e)
         {
             var g = e.Graphics;
             g.Clear(Color.Black);
@@ -148,21 +166,32 @@ namespace SnakeGame
             // Еда
             foreach (var f in _engine.Foods)
             {
-                Color col = f.Type switch
+                Color col;
+                switch (f.Type)
                 {
-                    FoodType.Normal => Color.Lime,
-                    FoodType.Golden => Color.Gold,
-                    FoodType.Scissors => Color.Silver,
-                    FoodType.Freeze => Color.Cyan,
-                    FoodType.Ghost => Color.Violet,
-                    _ => Color.White
-                };
-                var b = new SolidBrush(col);
-                g.FillEllipse(b, offX + f.Position.X * cs + 2, offY + f.Position.Y * cs + 2, cs - 4, cs - 4);
+                    case FoodType.Normal:
+                        col = Color.Lime;
+                        break;
+                    case FoodType.Golden:
+                        col = Color.Gold;
+                        break;
+                    case FoodType.Scissors:
+                        col = Color.Silver;
+                        break;
+                    case FoodType.Freeze:
+                        col = Color.Cyan;
+                        break;
+                    case FoodType.Ghost:
+                        col = Color.Violet;
+                        break;
+                    default:
+                        col = Color.White;
+                        break;
+                }
             }
 
-            // Змейка
-            for (int i = 0; i < _engine.Snake.Body.Count; i++)
+                // Змейка
+                for (int i = 0; i < _engine.Snake.Body.Count; i++)
             {
                 var s = _engine.Snake.Body[i];
                 Color col = i == 0 ? Color.Yellow : Color.Green;
