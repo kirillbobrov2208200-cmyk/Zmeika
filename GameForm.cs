@@ -64,6 +64,7 @@ namespace Zmeika
                 _accum -= dt;
                 _engine.Step(dt);
                 UpdateScoreLabel();
+                this.Text = "Змейка | Еды на поле: " + _engine.Foods.Count;
                 gamePanel.Invalidate();
             }
         }
@@ -74,7 +75,12 @@ namespace Zmeika
             base.OnKeyDown(e);
             if (e.KeyCode == Keys.Escape)
             {
-                if (_engine.GameOver || _engine.Win) return;
+                if (_engine.GameOver || _engine.Win)
+                {
+                    this.Close(); // Закрываем форму, если игра окончена
+                    return;
+                }
+
                 _paused = !_paused;
                 lblStatus.Text = _paused ? "ПАУЗА" : "";
                 return;
@@ -164,34 +170,25 @@ namespace Zmeika
                 }
 
             // Еда
+            // Отрисовка еды
             foreach (var f in _engine.Foods)
             {
                 Color col;
                 switch (f.Type)
                 {
-                    case FoodType.Normal:
-                        col = Color.Lime;
-                        break;
-                    case FoodType.Golden:
-                        col = Color.Gold;
-                        break;
-                    case FoodType.Scissors:
-                        col = Color.Silver;
-                        break;
-                    case FoodType.Freeze:
-                        col = Color.Cyan;
-                        break;
-                    case FoodType.Ghost:
-                        col = Color.Violet;
-                        break;
-                    default:
-                        col = Color.White;
-                        break;
+                    case FoodType.Normal: col = Color.Lime; break;
+                    case FoodType.Golden: col = Color.Gold; break;
+                    case FoodType.Scissors: col = Color.Silver; break;
+                    case FoodType.Freeze: col = Color.Cyan; break;
+                    case FoodType.Ghost: col = Color.Violet; break;
+                    default: col = Color.White; break;
                 }
+                var b = new SolidBrush(col);
+                g.FillEllipse(b, offX + f.Position.X * cs + 2, offY + f.Position.Y * cs + 2, cs - 4, cs - 4);
             }
 
-                // Змейка
-                for (int i = 0; i < _engine.Snake.Body.Count; i++)
+            // Змейка
+            for (int i = 0; i < _engine.Snake.Body.Count; i++)
             {
                 var s = _engine.Snake.Body[i];
                 Color col = i == 0 ? Color.Yellow : Color.Green;
