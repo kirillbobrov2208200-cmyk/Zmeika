@@ -6,7 +6,16 @@ using System.Threading.Tasks;
 
 namespace Zmeika.Core
 {
-    internal class SnakeDirection
+    /// <summary>Направление движения змейки.</summary>
+    public enum SnakeDirection
     {
+        /// <summary>Вверх.</summary>
+        Up,
+        /// <summary>Вниз.</summary>
+        Down,
+        /// <summary>Влево.</summary>
+        Left,
+        /// <summary>Вправо.</summary>
+        Right
     }
 }
