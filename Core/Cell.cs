@@ -26,10 +26,16 @@ namespace Zmeika.Core
         public bool Equals(Cell other) => X == other.X && Y == other.Y;
 
         /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Cell c && Equals(c);
+        public override bool Equals(object obj) => obj is Cell c && Equals(c);
 
         /// <inheritdoc/>
-        public override int GetHashCode() => HashCode.Combine(X, Y);
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                return (X * 397) ^ Y;
+            }
+        }
 
         /// <inheritdoc/>
         public override string ToString() => $"({X},{Y})";

@@ -20,7 +20,7 @@ namespace Zmeika.Audio
         public SoundManager(SaveData data) => _data = data;
 
         private bool Enabled => _data.Settings.SoundEnabled;
-        private double Volume => Math.Clamp(_data.Settings.Volume, 0, 1);
+        private double Volume => Math.Max(0, Math.Min(1, _data.Settings.Volume));
 
         /// <summary>Звук поедания обычной еды.</summary>
         public void PlayEat() => PlayTones(new[] { 660, 880 }, 90);
