@@ -5,7 +5,7 @@ using Zmeika.Audio;
 using Zmeika.Core;
 using Zmeika.Data;
 
-namespace SnakeGame
+namespace Zmeika
 {
     /// <summary>Игровая форма: цикл игры, отрисовка и управление.</summary>
     public partial class GameForm : Form

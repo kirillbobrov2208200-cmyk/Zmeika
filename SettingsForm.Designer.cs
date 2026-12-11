@@ -1,4 +1,4 @@
-﻿namespace SnakeGame
+﻿namespace Zmeika
 {
     partial class SettingsForm
     {

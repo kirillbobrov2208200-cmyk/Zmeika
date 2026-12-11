@@ -1,6 +1,6 @@
 ﻿using Zmeika.Controls;
 
-namespace SnakeGame
+namespace Zmeika
 {
     partial class GameForm
     {

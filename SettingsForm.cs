@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 using Zmeika.Data;
 
-namespace SnakeGame
+namespace Zmeika
 {
     /// <summary>Форма настроек пользователя.</summary>
     public partial class SettingsForm : Form
