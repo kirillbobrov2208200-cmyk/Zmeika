@@ -11,14 +11,14 @@ namespace Zmeika.Core
     {
         /// <summary>Возвращает все доступные уровни.</summary>
         /// <returns>Список уровней.</returns>
-        public static List<Level> CreateAll() => new()
+        public static List<Level> CreateAll() => new List<Level>()
         {
             CreateLevel1(),
             CreateLevel2(),
             CreateLevel3()
         };
 
-        private static Level CreateLevel1() => new()
+        private static Level CreateLevel1() => new Level
         {
             Name = "1. Открытое поле",
             GridWidth = 20,

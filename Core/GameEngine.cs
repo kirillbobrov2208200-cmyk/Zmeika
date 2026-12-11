@@ -10,7 +10,7 @@ namespace Zmeika.Core
     /// <summary>Основной движок игры: состояние, шаги, столкновения и бонусы.</summary>
     public class GameEngine
     {
-        private readonly Random _random = new();
+        private readonly Random _random = new Random();
         private double _boostMs, _freezeMs, _ghostMs;
 
         /// <summary>Текущий уровень.</summary>
@@ -23,7 +23,7 @@ namespace Zmeika.Core
         public Snake Snake { get; }
 
         /// <summary>Еда на поле.</summary>
-        public List<FoodItem> Foods { get; } = new();
+        public List<FoodItem> Foods { get; } = new List<FoodItem>();
 
         /// <summary>Текущий счёт.</summary>
         public int Score { get; private set; }
@@ -41,13 +41,13 @@ namespace Zmeika.Core
         public int CurrentDelayMs { get; private set; }
 
         /// <summary>Событие окончания игры.</summary>
-        public event Action? GameEnded;
+        public event Action GameEnded;
 
         /// <summary>Событие поедания еды.</summary>
-        public event Action<FoodType>? FoodEaten;
+        public event Action<FoodType> FoodEaten;
 
         /// <summary>Событие использования портала.</summary>
-        public event Action? PortalUsed;
+        public event Action PortalUsed;
 
         /// <summary>Создаёт движок.</summary>
         /// <param name="level">Уровень.</param>
@@ -73,15 +73,23 @@ namespace Zmeika.Core
             var pos = FindFreeCell();
             if (pos == null) return;
 
-            int points = type switch
+            int points = 1; // Значение по умолчанию
+            switch (type)
             {
-                FoodType.Normal => 1,
-                FoodType.Golden => 5,
-                FoodType.Scissors => 2,
-                FoodType.Freeze => 2,
-                FoodType.Ghost => 3,
-                _ => 1
-            };
+                case FoodType.Golden:
+                    points = 5;
+                    break;
+                case FoodType.Scissors:
+                    points = 2;
+                    break;
+                case FoodType.Freeze:
+                    points = 2;
+                    break;
+                case FoodType.Ghost:
+                    points = 3;
+                    break;
+                    // Для FoodType.Normal и всех остальных останется 1
+            }
             double life = type == FoodType.Normal ? 0 : 8.0;
             Foods.Add(new FoodItem(pos.Value, type, points, life));
         }

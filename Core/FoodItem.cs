@@ -43,15 +43,27 @@ namespace Zmeika.Core
             Points = points;
             SpawnTime = DateTime.Now;
             LifetimeSeconds = lifetimeSeconds;
-            Symbol = type switch
+            switch (type)
             {
-                FoodType.Normal => "o",
-                FoodType.Golden => "G",
-                FoodType.Scissors => "X",
-                FoodType.Freeze => "F",
-                FoodType.Ghost => "P",
-                _ => "?"
-            };
+                case FoodType.Normal:
+                    Symbol = "o";
+                    break;
+                case FoodType.Golden:
+                    Symbol = "G";
+                    break;
+                case FoodType.Scissors:
+                    Symbol = "X";
+                    break;
+                case FoodType.Freeze:
+                    Symbol = "F";
+                    break;
+                case FoodType.Ghost:
+                    Symbol = "P";
+                    break;
+                default:
+                    Symbol = "?";
+                    break;
+            }
         }
     }
 }

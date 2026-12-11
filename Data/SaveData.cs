@@ -16,6 +16,6 @@ namespace Zmeika.Data
         public int UnlockedLevel { get; set; } = 1;
 
         /// <summary>Настройки игры.</summary>
-        public GameSettings Settings { get; set; } = new();
+        public GameSettings Settings { get; set; } = new GameSettings();
     }
 }

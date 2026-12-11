@@ -25,10 +25,10 @@ namespace Zmeika.Core
         public SnakeDirection StartDirection { get; set; } = SnakeDirection.Right;
 
         /// <summary>Список внутренних стен.</summary>
-        public List<Cell> Walls { get; set; } = new();
+        public List<Cell> Walls { get; set; } = new List<Cell>();
 
         /// <summary>Список порталов.</summary>
-        public List<Portal> Portals { get; set; } = new();
+        public List<Portal> Portals { get; set; } = new List<Portal>();
 
         /// <summary>Базовая скорость шага (мс).</summary>
         public int BaseSpeedMs { get; set; } = 150;
@@ -41,7 +41,7 @@ namespace Zmeika.Core
         /// <summary>Ищет портал по ячейке.</summary>
         /// <param name="c">Проверяемая ячейка.</param>
         /// <returns>Портал или null.</returns>
-        public Portal? FindPortal(Cell c)
+        public Portal FindPortal(Cell c)
         {
             foreach (var p in Portals)
                 if (p.Contains(c)) return p;
