@@ -33,6 +33,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -47,7 +48,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Audio\SoundManager.cs" />
-    <Compile Include="Controls\BufferedPanel.cs" />
+    <Compile Include="Controls\BufferedPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Core\Cell.cs" />
     <Compile Include="Core\FoodItem.cs" />
     <Compile Include="Core\FoodType.cs" />

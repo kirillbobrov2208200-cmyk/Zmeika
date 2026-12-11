@@ -78,3 +78,4 @@ namespace Zmeika.Core
             };
         }
     }
+}
