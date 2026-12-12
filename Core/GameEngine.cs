@@ -35,7 +35,7 @@ namespace Zmeika.Core
         public bool Win { get; private set; }
 
         /// <summary>Целевой счёт для победы.</summary>
-        public int TargetScore { get; } = 20;
+        public int TargetScore { get; }
 
         /// <summary>Текущая задержка шага (мс).</summary>
         public int CurrentDelayMs { get; private set; }
@@ -58,6 +58,14 @@ namespace Zmeika.Core
             Settings = settings;
             Snake = new Snake(new Cell(level.GridWidth / 2, level.GridHeight / 2), level.StartDirection);
             CurrentDelayMs = settings.BaseSpeedMs;
+
+            // === НАСТРОЙКА ЦЕЛИ В ЗАВИСИМОСТИ ОТ СЛОЖНОСТИ ===
+            if (settings.Difficulty == Difficulty.Easy)
+                TargetScore = 15 + (Level.GridWidth / 2); // Мало очков
+            else if (settings.Difficulty == Difficulty.Hard)
+                TargetScore = 40 + Level.GridWidth; // Много очков
+            else
+                TargetScore = 25 + (Level.GridWidth / 2); // Средне
 
             SpawnFood(FoodType.Normal);
             SpawnFood(FoodType.Golden);

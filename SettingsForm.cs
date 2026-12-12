@@ -22,6 +22,13 @@ namespace Zmeika
             numGrid.Value = save.Settings.GridSize;
             chkWrap.Checked = save.Settings.WrapAround;
             lblVol.Text = $"Громкость: {trackVolume.Value}%";
+            cmbDifficulty.Items.Clear();
+            cmbDifficulty.Items.Add("Легкая");
+            cmbDifficulty.Items.Add("Обычная");
+            cmbDifficulty.Items.Add("Сложная");
+            cmbDifficulty.SelectedIndex = (int)_save.Settings.Difficulty;
+            cmbDifficulty.SelectedIndex = (int)_save.Settings.Difficulty;
+
             UpdateControlsState();
         }
 
@@ -45,6 +52,7 @@ namespace Zmeika
             _save.Settings.AccelerationFactor = (double)numAccel.Value;
             _save.Settings.GridSize = (int)numGrid.Value;
             _save.Settings.WrapAround = chkWrap.Checked;
+            _save.Settings.Difficulty = (Zmeika.Core.Difficulty)cmbDifficulty.SelectedIndex;
             SaveManager.Save(_save);
             DialogResult = DialogResult.OK;
             Close();

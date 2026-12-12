@@ -26,9 +26,9 @@ namespace Zmeika
             InitializeComponent();
             _save = save;
             _levelIndex = levelIndex;
-            var levels = LevelFactory.CreateAll();
-            int safeIndex = Math.Max(0, Math.Min(levelIndex, levels.Count - 1));
-            _level = levels[safeIndex];
+            //var levels = LevelFactory.CreateAll();
+            //int safeIndex = Math.Max(0, Math.Min(levelIndex, levels.Count - 1));
+            _level = LevelFactory.GenerateLevel(levelIndex, _save.Settings.Difficulty);
             _sound = new SoundManager(save);
             SetupEngine();
             lblInfo.Text = _level.Name;

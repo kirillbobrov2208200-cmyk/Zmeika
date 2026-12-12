@@ -26,5 +26,9 @@ namespace Zmeika.Data
 
         /// <summary>Режим прохождения сквозь стены.</summary>
         public bool WrapAround { get; set; } = true;
+
+        /// <summary>Текущий уровень сложности.</summary>
+        public Zmeika.Core.Difficulty Difficulty { get; set; } = Zmeika.Core.Difficulty.Normal;
     }
 }
+
