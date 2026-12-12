@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using Zmeika.Audio;
 using Zmeika.Core;
 using Zmeika.Data;
+using Zmeika.Properties;
 
 namespace Zmeika
 {
@@ -83,6 +84,11 @@ namespace Zmeika
 
                 _paused = !_paused;
                 lblStatus.Text = _paused ? "ПАУЗА" : "";
+                return;
+            }
+            if (e.KeyCode == Keys.Q)
+            {
+                this.Close(); // Закроет игру и вернет в меню
                 return;
             }
             if (e.KeyCode == Keys.F5 && (_engine.GameOver || _engine.Win))

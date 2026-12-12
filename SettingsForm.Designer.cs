@@ -3,6 +3,7 @@
     partial class SettingsForm
     {
         private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.TableLayoutPanel tableLayout;
         private System.Windows.Forms.CheckBox chkSound;
         private System.Windows.Forms.Label lblVol;
         private System.Windows.Forms.TrackBar trackVolume;
@@ -24,6 +25,7 @@
 
         private void InitializeComponent()
         {
+            this.tableLayout = new System.Windows.Forms.TableLayoutPanel();
             this.chkSound = new System.Windows.Forms.CheckBox();
             this.lblVol = new System.Windows.Forms.Label();
             this.trackVolume = new System.Windows.Forms.TrackBar();
@@ -36,213 +38,105 @@
             this.chkWrap = new System.Windows.Forms.CheckBox();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
-            this.cmbDifficulty = new System.Windows.Forms.ComboBox();
-            this.label1 = new System.Windows.Forms.Label();
+            this.tableLayout.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.trackVolume)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSpeed)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numAccel)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numGrid)).BeginInit();
             this.SuspendLayout();
-            // 
+
+            // tableLayout
+            this.tableLayout.ColumnCount = 2;
+            this.tableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayout.RowCount = 9;
+            for (int i = 0; i < 9; i++) this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11F));
+
+            // Элементы (шрифт 16)
+            System.Drawing.Font bigFont = new System.Drawing.Font("Consolas", 16F);
+
             // chkSound
-            // 
-            this.chkSound.AutoSize = true;
-            this.chkSound.Location = new System.Drawing.Point(20, 20);
-            this.chkSound.Name = "chkSound";
-            this.chkSound.Size = new System.Drawing.Size(96, 17);
-            this.chkSound.TabIndex = 11;
-            this.chkSound.Text = "Звук включён";
+            this.chkSound.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.chkSound.AutoSize = true; this.chkSound.Font = bigFont; this.chkSound.Text = "Звук включен";
             this.chkSound.CheckedChanged += new System.EventHandler(this.chkSound_CheckedChanged);
-            // 
+            this.tableLayout.Controls.Add(this.chkSound, 0, 0);
+            this.tableLayout.SetColumnSpan(this.chkSound, 2);
+
             // lblVol
-            // 
-            this.lblVol.Location = new System.Drawing.Point(20, 50);
-            this.lblVol.Name = "lblVol";
-            this.lblVol.Size = new System.Drawing.Size(200, 20);
-            this.lblVol.TabIndex = 10;
-            this.lblVol.Text = "Громкость: 70%";
-            // 
+            this.lblVol.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lblVol.AutoSize = true; this.lblVol.Font = bigFont; this.lblVol.Text = "Громкость:";
+            this.tableLayout.Controls.Add(this.lblVol, 0, 1);
+
             // trackVolume
-            // 
-            this.trackVolume.Location = new System.Drawing.Point(20, 70);
-            this.trackVolume.Maximum = 100;
-            this.trackVolume.Name = "trackVolume";
-            this.trackVolume.Size = new System.Drawing.Size(300, 45);
-            this.trackVolume.TabIndex = 9;
-            this.trackVolume.TickFrequency = 10;
-            this.trackVolume.Value = 70;
+            this.trackVolume.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.trackVolume.Width = 300; this.trackVolume.Minimum = 0; this.trackVolume.Maximum = 100; this.trackVolume.Value = 70;
             this.trackVolume.Scroll += new System.EventHandler(this.trackVolume_Scroll);
-            // 
+            this.tableLayout.Controls.Add(this.trackVolume, 1, 1);
+
             // lblSpeed
-            // 
-            this.lblSpeed.Location = new System.Drawing.Point(20, 130);
-            this.lblSpeed.Name = "lblSpeed";
-            this.lblSpeed.Size = new System.Drawing.Size(200, 20);
-            this.lblSpeed.TabIndex = 8;
-            this.lblSpeed.Text = "Базовая скорость шага (мс):";
-            // 
+            this.lblSpeed.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lblSpeed.AutoSize = true; this.lblSpeed.Font = bigFont; this.lblSpeed.Text = "Базовая скорость (мс):";
+            this.tableLayout.Controls.Add(this.lblSpeed, 0, 2);
+
             // numSpeed
-            // 
-            this.numSpeed.Location = new System.Drawing.Point(230, 128);
-            this.numSpeed.Maximum = new decimal(new int[] {
-            500,
-            0,
-            0,
-            0});
-            this.numSpeed.Minimum = new decimal(new int[] {
-            50,
-            0,
-            0,
-            0});
-            this.numSpeed.Name = "numSpeed";
-            this.numSpeed.Size = new System.Drawing.Size(90, 20);
-            this.numSpeed.TabIndex = 7;
-            this.numSpeed.Value = new decimal(new int[] {
-            150,
-            0,
-            0,
-            0});
-            // 
+            this.numSpeed.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.numSpeed.Font = bigFont; this.numSpeed.Width = 150; this.numSpeed.Minimum = 50; this.numSpeed.Maximum = 500; this.numSpeed.Value = 150;
+            this.tableLayout.Controls.Add(this.numSpeed, 1, 2);
+
             // lblAccel
-            // 
-            this.lblAccel.Location = new System.Drawing.Point(20, 160);
-            this.lblAccel.Name = "lblAccel";
-            this.lblAccel.Size = new System.Drawing.Size(200, 20);
-            this.lblAccel.TabIndex = 6;
-            this.lblAccel.Text = "Коэф. ускорения (0..0.1):";
-            // 
+            this.lblAccel.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lblAccel.AutoSize = true; this.lblAccel.Font = bigFont; this.lblAccel.Text = "Коэф. ускорения:";
+            this.tableLayout.Controls.Add(this.lblAccel, 0, 3);
+
             // numAccel
-            // 
-            this.numAccel.DecimalPlaces = 2;
-            this.numAccel.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            131072});
-            this.numAccel.Location = new System.Drawing.Point(230, 158);
-            this.numAccel.Maximum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            this.numAccel.Name = "numAccel";
-            this.numAccel.Size = new System.Drawing.Size(90, 20);
-            this.numAccel.TabIndex = 5;
-            this.numAccel.Value = new decimal(new int[] {
-            3,
-            0,
-            0,
-            131072});
-            // 
+            this.numAccel.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.numAccel.Font = bigFont; this.numAccel.Width = 150; this.numAccel.DecimalPlaces = 2; this.numAccel.Increment = 0.01m; this.numAccel.Maximum = 0.1m; this.numAccel.Value = 0.03m;
+            this.tableLayout.Controls.Add(this.numAccel, 1, 3);
+
             // lblGrid
-            // 
-            this.lblGrid.Location = new System.Drawing.Point(20, 190);
-            this.lblGrid.Name = "lblGrid";
-            this.lblGrid.Size = new System.Drawing.Size(200, 20);
-            this.lblGrid.TabIndex = 4;
-            this.lblGrid.Text = "Размер сетки:";
-            // 
+            this.lblGrid.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lblGrid.AutoSize = true; this.lblGrid.Font = bigFont; this.lblGrid.Text = "Размер сетки:";
+            this.tableLayout.Controls.Add(this.lblGrid, 0, 4);
+
             // numGrid
-            // 
-            this.numGrid.Location = new System.Drawing.Point(230, 188);
-            this.numGrid.Maximum = new decimal(new int[] {
-            40,
-            0,
-            0,
-            0});
-            this.numGrid.Minimum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.numGrid.Name = "numGrid";
-            this.numGrid.Size = new System.Drawing.Size(90, 20);
-            this.numGrid.TabIndex = 3;
-            this.numGrid.Value = new decimal(new int[] {
-            20,
-            0,
-            0,
-            0});
-            // 
+            this.numGrid.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.numGrid.Font = bigFont; this.numGrid.Width = 150; this.numGrid.Minimum = 10; this.numGrid.Maximum = 40; this.numGrid.Value = 20;
+            this.tableLayout.Controls.Add(this.numGrid, 1, 4);
+
             // chkWrap
-            // 
-            this.chkWrap.AutoSize = true;
-            this.chkWrap.Checked = true;
-            this.chkWrap.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkWrap.Location = new System.Drawing.Point(20, 220);
-            this.chkWrap.Name = "chkWrap";
-            this.chkWrap.Size = new System.Drawing.Size(153, 17);
-            this.chkWrap.TabIndex = 2;
-            this.chkWrap.Text = "Проходить сквозь стены";
-            // 
+            this.chkWrap.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.chkWrap.AutoSize = true; this.chkWrap.Font = bigFont; this.chkWrap.Text = "Проходить сквозь стены"; this.chkWrap.Checked = true;
+            this.tableLayout.Controls.Add(this.chkWrap, 0, 5);
+            this.tableLayout.SetColumnSpan(this.chkWrap, 2);
+
             // btnSave
-            // 
-            this.btnSave.Location = new System.Drawing.Point(100, 260);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(100, 35);
-            this.btnSave.TabIndex = 1;
-            this.btnSave.Text = "Сохранить";
+            this.btnSave.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.btnSave.Font = bigFont; this.btnSave.Size = new System.Drawing.Size(200, 50); this.btnSave.Text = "Сохранить";
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
+            this.tableLayout.Controls.Add(this.btnSave, 0, 7);
+
             // btnCancel
-            // 
-            this.btnCancel.Location = new System.Drawing.Point(220, 260);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(100, 35);
-            this.btnCancel.TabIndex = 0;
-            this.btnCancel.Text = "Отмена";
+            this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.btnCancel.Font = bigFont; this.btnCancel.Size = new System.Drawing.Size(200, 50); this.btnCancel.Text = "Отмена";
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
-            // 
-            // cmbDifficulty
-            // 
-            this.cmbDifficulty.FormattingEnabled = true;
-            this.cmbDifficulty.Location = new System.Drawing.Point(123, 344);
-            this.cmbDifficulty.Name = "cmbDifficulty";
-            this.cmbDifficulty.Size = new System.Drawing.Size(197, 21);
-            this.cmbDifficulty.TabIndex = 12;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(20, 347);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(63, 13);
-            this.label1.TabIndex = 13;
-            this.label1.Text = "Сложность";
-            // 
-            // SettingsForm
-            // 
-            this.ClientSize = new System.Drawing.Size(375, 432);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.cmbDifficulty);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.chkWrap);
-            this.Controls.Add(this.numGrid);
-            this.Controls.Add(this.lblGrid);
-            this.Controls.Add(this.numAccel);
-            this.Controls.Add(this.lblAccel);
-            this.Controls.Add(this.numSpeed);
-            this.Controls.Add(this.lblSpeed);
-            this.Controls.Add(this.trackVolume);
-            this.Controls.Add(this.lblVol);
-            this.Controls.Add(this.chkSound);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
+            this.tableLayout.Controls.Add(this.btnCancel, 1, 7);
+
+            // Form
+            this.ClientSize = new System.Drawing.Size(800, 600);
+            this.Controls.Add(this.tableLayout);
+            this.BackColor = System.Drawing.Color.FromArgb(50, 50, 50);
+            this.ForeColor = System.Drawing.Color.White;
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Name = "SettingsForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Настройки";
+            this.tableLayout.ResumeLayout(false);
+            this.tableLayout.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.trackVolume)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSpeed)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numAccel)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numGrid)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
-
         }
-
-        private System.Windows.Forms.ComboBox cmbDifficulty;
-        private System.Windows.Forms.Label label1;
     }
 }

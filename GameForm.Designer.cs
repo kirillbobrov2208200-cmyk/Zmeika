@@ -5,10 +5,12 @@ namespace Zmeika
     partial class GameForm
     {
         private System.ComponentModel.IContainer components = null;
-        private BufferedPanel gamePanel;
+        private System.Windows.Forms.TableLayoutPanel tableLayout;
+        private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.Label lblScore;
         private System.Windows.Forms.Label lblInfo;
         private System.Windows.Forms.Label lblStatus;
+        private BufferedPanel gamePanel;
         private System.Windows.Forms.Label lblHelp;
         private System.Windows.Forms.Timer gameTimer;
 
@@ -21,58 +23,82 @@ namespace Zmeika
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.gamePanel = new BufferedPanel();
-            this.lblScore = new System.Windows.Forms.Label();
-            this.lblInfo = new System.Windows.Forms.Label();
+            this.tableLayout = new System.Windows.Forms.TableLayoutPanel();
+            this.panelTop = new System.Windows.Forms.Panel();
             this.lblStatus = new System.Windows.Forms.Label();
+            this.lblInfo = new System.Windows.Forms.Label();
+            this.lblScore = new System.Windows.Forms.Label();
+            this.gamePanel = new BufferedPanel();
             this.lblHelp = new System.Windows.Forms.Label();
             this.gameTimer = new System.Windows.Forms.Timer(this.components);
+            this.tableLayout.SuspendLayout();
+            this.panelTop.SuspendLayout();
             this.SuspendLayout();
-            // gamePanel
-            this.gamePanel.Location = new System.Drawing.Point(10, 50);
-            this.gamePanel.Size = new System.Drawing.Size(600, 480);
-            this.gamePanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.gamePanel.BackColor = System.Drawing.Color.Black;
-            this.gamePanel.Paint += new System.Windows.Forms.PaintEventHandler(this.gamePanel_Paint);
+
+            // tableLayout
+            this.tableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayout.ColumnCount = 1;
+            this.tableLayout.RowCount = 3;
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 70F)); // Увеличили шапку
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F)); // Увеличили подвал
+            this.tableLayout.Controls.Add(this.panelTop, 0, 0);
+            this.tableLayout.Controls.Add(this.gamePanel, 0, 1);
+            this.tableLayout.Controls.Add(this.lblHelp, 0, 2);
+
+            // panelTop
+            this.panelTop.Controls.Add(this.lblStatus);
+            this.panelTop.Controls.Add(this.lblInfo);
+            this.panelTop.Controls.Add(this.lblScore);
+            this.panelTop.Dock = System.Windows.Forms.DockStyle.Fill;
+
             // lblScore
-            this.lblScore.Location = new System.Drawing.Point(10, 10);
-            this.lblScore.Size = new System.Drawing.Size(220, 30);
-            this.lblScore.Font = new System.Drawing.Font("Consolas", 14F, System.Drawing.FontStyle.Bold);
+            this.lblScore.AutoSize = true;
+            this.lblScore.Font = new System.Drawing.Font("Consolas", 24F, System.Drawing.FontStyle.Bold);
             this.lblScore.ForeColor = System.Drawing.Color.White;
+            this.lblScore.Location = new System.Drawing.Point(20, 15);
             this.lblScore.Text = "Счёт: 0";
+
             // lblInfo
-            this.lblInfo.Location = new System.Drawing.Point(230, 15);
-            this.lblInfo.Size = new System.Drawing.Size(220, 25);
+            this.lblInfo.AutoSize = true;
+            this.lblInfo.Font = new System.Drawing.Font("Consolas", 18F);
             this.lblInfo.ForeColor = System.Drawing.Color.LightGray;
-            this.lblInfo.Text = "";
+            this.lblInfo.Location = new System.Drawing.Point(300, 20);
+
             // lblStatus
-            this.lblStatus.Location = new System.Drawing.Point(430, 15);
-            this.lblStatus.Size = new System.Drawing.Size(180, 25);
+            this.lblStatus.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lblStatus.Font = new System.Drawing.Font("Consolas", 20F, System.Drawing.FontStyle.Bold);
             this.lblStatus.ForeColor = System.Drawing.Color.Yellow;
             this.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblStatus.Padding = new System.Windows.Forms.Padding(0, 0, 30, 0);
+
+            // gamePanel
+            this.gamePanel.BackColor = System.Drawing.Color.Black;
+            this.gamePanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.gamePanel.Paint += new System.Windows.Forms.PaintEventHandler(this.gamePanel_Paint);
+
             // lblHelp
-            this.lblHelp.Location = new System.Drawing.Point(10, 540);
-            this.lblHelp.Size = new System.Drawing.Size(600, 25);
+            this.lblHelp.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblHelp.Font = new System.Drawing.Font("Consolas", 14F);
             this.lblHelp.ForeColor = System.Drawing.Color.LightGray;
-            this.lblHelp.Font = new System.Drawing.Font("Consolas", 8F);
-            this.lblHelp.Text = "Стрелки/WASD — движение, ESC — пауза, F5 — рестарт после конца";
+            this.lblHelp.Text = "Стрелки/WASD — движение, ESC — пауза/выход, Q — в меню";
+            this.lblHelp.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
             // gameTimer
             this.gameTimer.Interval = 16;
             this.gameTimer.Tick += new System.EventHandler(this.gameTimer_Tick);
-            // Form
-            this.ClientSize = new System.Drawing.Size(620, 575);
-            this.Controls.Add(this.lblHelp);
-            this.Controls.Add(this.lblStatus);
-            this.Controls.Add(this.lblInfo);
-            this.Controls.Add(this.lblScore);
-            this.Controls.Add(this.gamePanel);
-            this.BackColor = System.Drawing.Color.DimGray;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
+
+            // GameForm
+            this.ClientSize = new System.Drawing.Size(1024, 768);
+            this.Controls.Add(this.tableLayout);
+            this.BackColor = System.Drawing.Color.FromArgb(30, 30, 30);
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.KeyPreview = true;
             this.Name = "GameForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Змейка";
+            this.tableLayout.ResumeLayout(false);
+            this.panelTop.ResumeLayout(false);
+            this.panelTop.PerformLayout();
             this.ResumeLayout(false);
         }
     }

@@ -1,9 +1,9 @@
-﻿
-namespace Zmeika
+﻿namespace Zmeika // Убедитесь, что namespace ваш
 {
     partial class MainMenuForm
     {
         private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.TableLayoutPanel tableLayout;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Label lblBest;
         private System.Windows.Forms.Button btnLevel1;
@@ -20,6 +20,7 @@ namespace Zmeika
 
         private void InitializeComponent()
         {
+            this.tableLayout = new System.Windows.Forms.TableLayoutPanel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblBest = new System.Windows.Forms.Label();
             this.btnLevel1 = new System.Windows.Forms.Button();
@@ -27,59 +28,81 @@ namespace Zmeika
             this.btnLevel3 = new System.Windows.Forms.Button();
             this.btnSettings = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
+            this.tableLayout.SuspendLayout();
             this.SuspendLayout();
+
+            // tableLayout
+            this.tableLayout.ColumnCount = 1;
+            this.tableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayout.Controls.Add(this.lblTitle, 0, 0);
+            this.tableLayout.Controls.Add(this.lblBest, 0, 1);
+            this.tableLayout.Controls.Add(this.btnLevel1, 0, 2);
+            this.tableLayout.Controls.Add(this.btnLevel2, 0, 3);
+            this.tableLayout.Controls.Add(this.btnLevel3, 0, 4);
+            this.tableLayout.Controls.Add(this.btnSettings, 0, 5);
+            this.tableLayout.Controls.Add(this.btnExit, 0, 6);
+            this.tableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayout.RowCount = 7;
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12F));
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12F));
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12F));
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12F));
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 22F));
+
             // lblTitle
-            this.lblTitle.Font = new System.Drawing.Font("Consolas", 24F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.Location = new System.Drawing.Point(100, 20);
-            this.lblTitle.Size = new System.Drawing.Size(300, 50);
+            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblTitle.Font = new System.Drawing.Font("Consolas", 48F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Text = "ЗМЕЙКА";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
             // lblBest
-            this.lblBest.Font = new System.Drawing.Font("Consolas", 12F);
-            this.lblBest.Location = new System.Drawing.Point(100, 75);
-            this.lblBest.Size = new System.Drawing.Size(300, 30);
+            this.lblBest.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblBest.Font = new System.Drawing.Font("Consolas", 20F);
+            this.lblBest.ForeColor = System.Drawing.Color.Gold;
             this.lblBest.Text = "Лучший счёт: 0";
             this.lblBest.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            // Кнопки (общий стиль)
+            System.Drawing.Font btnFont = new System.Drawing.Font("Consolas", 18F, System.Drawing.FontStyle.Bold);
+            System.Drawing.Size btnSize = new System.Drawing.Size(400, 60);
+            System.Windows.Forms.AnchorStyles anchorStyle = System.Windows.Forms.AnchorStyles.None;
+
             // btnLevel1
-            this.btnLevel1.Location = new System.Drawing.Point(140, 120);
-            this.btnLevel1.Size = new System.Drawing.Size(220, 40);
+            this.btnLevel1.Anchor = anchorStyle; this.btnLevel1.Font = btnFont; this.btnLevel1.Size = btnSize;
             this.btnLevel1.Text = "Уровень 1 — Открытое поле";
             this.btnLevel1.Click += new System.EventHandler(this.btnLevel1_Click);
+
             // btnLevel2
-            this.btnLevel2.Location = new System.Drawing.Point(140, 170);
-            this.btnLevel2.Size = new System.Drawing.Size(220, 40);
+            this.btnLevel2.Anchor = anchorStyle; this.btnLevel2.Font = btnFont; this.btnLevel2.Size = btnSize;
             this.btnLevel2.Text = "Уровень 2 — Арена";
             this.btnLevel2.Click += new System.EventHandler(this.btnLevel2_Click);
+
             // btnLevel3
-            this.btnLevel3.Location = new System.Drawing.Point(140, 220);
-            this.btnLevel3.Size = new System.Drawing.Size(220, 40);
+            this.btnLevel3.Anchor = anchorStyle; this.btnLevel3.Font = btnFont; this.btnLevel3.Size = btnSize;
             this.btnLevel3.Text = "Уровень 3 — Лабиринт";
             this.btnLevel3.Click += new System.EventHandler(this.btnLevel3_Click);
+
             // btnSettings
-            this.btnSettings.Location = new System.Drawing.Point(140, 280);
-            this.btnSettings.Size = new System.Drawing.Size(220, 40);
+            this.btnSettings.Anchor = anchorStyle; this.btnSettings.Font = btnFont; this.btnSettings.Size = btnSize;
             this.btnSettings.Text = "Настройки";
             this.btnSettings.Click += new System.EventHandler(this.btnSettings_Click);
+
             // btnExit
-            this.btnExit.Location = new System.Drawing.Point(140, 330);
-            this.btnExit.Size = new System.Drawing.Size(220, 40);
+            this.btnExit.Anchor = anchorStyle; this.btnExit.Font = btnFont; this.btnExit.Size = btnSize;
             this.btnExit.Text = "Выход";
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
+
             // Form
-            this.ClientSize = new System.Drawing.Size(500, 400);
-            this.Controls.Add(this.btnExit);
-            this.Controls.Add(this.btnSettings);
-            this.Controls.Add(this.btnLevel3);
-            this.Controls.Add(this.btnLevel2);
-            this.Controls.Add(this.btnLevel1);
-            this.Controls.Add(this.lblBest);
-            this.Controls.Add(this.lblTitle);
-            this.Font = new System.Drawing.Font("Consolas", 9F);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
+            this.ClientSize = new System.Drawing.Size(1000, 700);
+            this.Controls.Add(this.tableLayout);
+            this.BackColor = System.Drawing.Color.FromArgb(40, 40, 40); // Темный фон
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Name = "MainMenuForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Змейка — Меню";
+            this.Text = "Змейка";
+            this.tableLayout.ResumeLayout(false);
             this.ResumeLayout(false);
         }
     }
