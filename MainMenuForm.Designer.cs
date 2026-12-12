@@ -113,8 +113,10 @@
             // Form
             this.ClientSize = new System.Drawing.Size(1024, 768);
             this.Controls.Add(this.tableLayout);
-            this.BackColor = System.Drawing.Color.FromArgb(87, 138, 52); // Темно-зеленый фон как в игре
+            this.BackColor = System.Drawing.Color.FromArgb(87, 138, 52); 
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None; 
+            this.KeyPreview = true; 
             this.Name = "MainMenuForm";
             this.Text = "Змейка";
             this.tableLayout.ResumeLayout(false);

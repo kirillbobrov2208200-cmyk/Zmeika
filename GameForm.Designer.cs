@@ -67,6 +67,8 @@ namespace Zmeika
             this.lblInfo.Location = new System.Drawing.Point(300, 22);
 
             // lblStatus (Показывает Паузу или Конец игры)
+            this.lblStatus.AutoSize = false; 
+            this.lblStatus.Width = 450;      
             this.lblStatus.Dock = System.Windows.Forms.DockStyle.Right;
             this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.lblStatus.ForeColor = System.Drawing.Color.White;
@@ -95,6 +97,7 @@ namespace Zmeika
             this.Controls.Add(this.tableLayout);
             this.BackColor = System.Drawing.Color.FromArgb(30, 30, 30);
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.KeyPreview = true;
             this.Name = "GameForm";
             this.Text = "Змейка";

@@ -43,6 +43,14 @@ namespace Zmeika
 
             lblBest.Text = string.Format("🏆 Лучший счёт: {0}", _save.BestScore);
         }
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.KeyCode == Keys.Escape)
+            {
+                Application.Exit(); 
+            }
+        }
 
         private void StartLevel(int index)
         {

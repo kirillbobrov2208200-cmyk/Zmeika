@@ -3,7 +3,7 @@ using System.Windows.Forms;
 using Zmeika.Core;
 using Zmeika.Data;
 
-namespace Zmeika // Ваш namespace
+namespace Zmeika
 {
     public partial class SettingsForm : Form
     {
@@ -14,24 +14,16 @@ namespace Zmeika // Ваш namespace
             InitializeComponent();
             _save = save;
 
-            // Настройки звука и ползунков
             chkSound.Checked = save.Settings.SoundEnabled;
             trackVolume.Value = (int)(save.Settings.Volume * 100);
-            numSpeed.Value = save.Settings.BaseSpeedMs;
 
-            // Защита от старых сохранений, где ускорение могло быть больше максимума
-            decimal accel = (decimal)save.Settings.AccelerationFactor;
-            if (accel > numAccel.Maximum) accel = numAccel.Maximum;
-            numAccel.Value = accel;
-
-            numGrid.Value = save.Settings.GridSize;
-            chkWrap.Checked = save.Settings.WrapAround;
-
-            // Заполняем ComboBox сложности
+            // Заполняем выпадающий список сложности
             cmbDifficulty.Items.Clear();
-            cmbDifficulty.Items.Add("Легкая");
-            cmbDifficulty.Items.Add("Обычная");
-            cmbDifficulty.Items.Add("Сложная");
+            cmbDifficulty.Items.Add("Легкая (Медленно)");
+            cmbDifficulty.Items.Add("Обычная (Средне)");
+            cmbDifficulty.Items.Add("Сложная (Быстро)");
+
+            // Устанавливаем текущую сложность
             cmbDifficulty.SelectedIndex = (int)save.Settings.Difficulty;
 
             lblVol.Text = string.Format("Громкость: {0}%", trackVolume.Value);
@@ -42,26 +34,47 @@ namespace Zmeika // Ваш namespace
         {
             trackVolume.Enabled = chkSound.Checked;
         }
-
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.KeyCode == Keys.Escape)
+            {
+                DialogResult = DialogResult.Cancel;
+                Close();
+            }
+        }
         private void chkSound_CheckedChanged(object sender, EventArgs e) => UpdateControlsState();
 
         private void trackVolume_Scroll(object sender, EventArgs e)
         {
             lblVol.Text = string.Format("Громкость: {0}%", trackVolume.Value);
-            UpdateControlsState();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             _save.Settings.SoundEnabled = chkSound.Checked;
             _save.Settings.Volume = trackVolume.Value / 100.0;
-            _save.Settings.BaseSpeedMs = (int)numSpeed.Value;
-            _save.Settings.AccelerationFactor = (double)numAccel.Value;
-            _save.Settings.GridSize = (int)numGrid.Value;
-            _save.Settings.WrapAround = chkWrap.Checked;
 
-            // Сохраняем сложность
+            // Сохраняем выбранную сложность
             _save.Settings.Difficulty = (Difficulty)cmbDifficulty.SelectedIndex;
+
+            // === АВТОМАТИЧЕСКАЯ НАСТРОЙКА СКОРОСТИ И УСКОРЕНИЯ ===
+            switch (_save.Settings.Difficulty)
+            {
+                case Difficulty.Easy:
+                    _save.Settings.BaseSpeedMs = 200; // Медленная змейка (больше задержка)
+                    _save.Settings.AccelerationFactor = 0.01; // Медленно ускоряется
+                    break;
+                case Difficulty.Hard:
+                    _save.Settings.BaseSpeedMs = 100; // Быстрая змейка
+                    _save.Settings.AccelerationFactor = 0.06; // Очень быстро ускоряется
+                    break;
+                case Difficulty.Normal:
+                default:
+                    _save.Settings.BaseSpeedMs = 150; // Средняя
+                    _save.Settings.AccelerationFactor = 0.03;
+                    break;
+            }
 
             SaveManager.Save(_save);
             DialogResult = DialogResult.OK;
