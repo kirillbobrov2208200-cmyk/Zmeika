@@ -23,13 +23,25 @@ namespace Zmeika
             _save = SaveManager.Load();
             RefreshLevels();
         }
+        private void MainMenuForm_Load(object sender, EventArgs e)
+        {
+            foreach (Control c in tableLayout.Controls)
+            {
+                if (c is Button btn)
+                {
+                    btn.MouseEnter += (s, ev) => btn.BackColor = System.Drawing.Color.FromArgb(220, 240, 220);
+                    btn.MouseLeave += (s, ev) => btn.BackColor = System.Drawing.Color.White;
+                }
+            }
+        }
 
         private void RefreshLevels()
         {
             btnLevel1.Enabled = _save.UnlockedLevel >= 1;
             btnLevel2.Enabled = _save.UnlockedLevel >= 2;
             btnLevel3.Enabled = _save.UnlockedLevel >= 3;
-            lblBest.Text = $"Лучший счёт: {_save.BestScore}";
+
+            lblBest.Text = string.Format("🏆 Лучший счёт: {0}", _save.BestScore);
         }
 
         private void StartLevel(int index)
@@ -55,6 +67,7 @@ namespace Zmeika
         }
 
         private void btnExit_Click(object sender, EventArgs e) => Close();
+
 
     }
 }

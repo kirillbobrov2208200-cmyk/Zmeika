@@ -51,7 +51,7 @@ namespace Zmeika
 
         private void UpdateScoreLabel()
         {
-            lblScore.Text = $"Счёт: {_engine.Score} / {_engine.TargetScore}";
+            lblScore.Text = string.Format("🍎 {0} / {1}", _engine.Score, _engine.TargetScore);
         }
 
         private void gameTimer_Tick(object sender, EventArgs e)
@@ -154,7 +154,7 @@ namespace Zmeika
         private void gamePanel_Paint(object sender, PaintEventArgs e)
         {
             var g = e.Graphics;
-            g.Clear(Color.Black);
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; // Сглаживание (чтобы не было пикселей)
 
             int cw = gamePanel.ClientSize.Width / _level.GridWidth;
             int ch = gamePanel.ClientSize.Height / _level.GridHeight;
@@ -162,58 +162,162 @@ namespace Zmeika
             int offX = (gamePanel.ClientSize.Width - cs * _level.GridWidth) / 2;
             int offY = (gamePanel.ClientSize.Height - cs * _level.GridHeight) / 2;
 
-            // Стены
-            using (var b = new SolidBrush(Color.Gray))
-                foreach (var w in _level.Walls)
-                    g.FillRectangle(b, offX + w.X * cs, offY + w.Y * cs, cs, cs);
+            // 1. Рисуем шахматный фон (как в Google Snake)
+            Color color1 = Color.FromArgb(170, 215, 81);  // Светло-зеленый
+            Color color2 = Color.FromArgb(162, 209, 73);  // Чуть темнее
 
-            // Портал
-            using (var b = new SolidBrush(Color.Magenta))
+            for (int x = 0; x < _level.GridWidth; x++)
+            {
+                for (int y = 0; y < _level.GridHeight; y++)
+                {
+                    using (var bg = new SolidBrush((x + y) % 2 == 0 ? color1 : color2))
+                    {
+                        g.FillRectangle(bg, offX + x * cs, offY + y * cs, cs, cs);
+                    }
+                }
+            }
+
+            // 2. Рисуем стены (темно-зеленые)
+            using (var wallBrush = new SolidBrush(Color.FromArgb(87, 138, 52)))
+            {
+                foreach (var w in _level.Walls)
+                {
+                    g.FillRectangle(wallBrush, offX + w.X * cs, offY + w.Y * cs, cs, cs);
+                }
+            }
+
+            // 3. Рисуем порталы (сиреневые)
+            using (var portalBrush = new SolidBrush(Color.MediumPurple))
+            {
                 foreach (var p in _level.Portals)
                 {
-                    g.FillRectangle(b, offX + p.A.X * cs, offY + p.A.Y * cs, cs, cs);
-                    g.FillRectangle(b, offX + p.B.X * cs, offY + p.B.Y * cs, cs, cs);
+                    g.FillEllipse(portalBrush, offX + p.A.X * cs + 2, offY + p.A.Y * cs + 2, cs - 4, cs - 4);
+                    g.FillEllipse(portalBrush, offX + p.B.X * cs + 2, offY + p.B.Y * cs + 2, cs - 4, cs - 4);
                 }
+            }
 
-            // Еда
-            // Отрисовка еды
+            // 4. Рисуем еду (Яблоки и бонусы)
             foreach (var f in _engine.Foods)
             {
-                Color col;
-                switch (f.Type)
+                int fx = offX + f.Position.X * cs;
+                int fy = offY + f.Position.Y * cs;
+
+                if (f.Type == FoodType.Normal)
                 {
-                    case FoodType.Normal: col = Color.Lime; break;
-                    case FoodType.Golden: col = Color.Gold; break;
-                    case FoodType.Scissors: col = Color.Silver; break;
-                    case FoodType.Freeze: col = Color.Cyan; break;
-                    case FoodType.Ghost: col = Color.Violet; break;
-                    default: col = Color.White; break;
+                    // Обычное яблоко
+                    DrawApple(g, fx, fy, cs);
                 }
-                var b = new SolidBrush(col);
-                g.FillEllipse(b, offX + f.Position.X * cs + 2, offY + f.Position.Y * cs + 2, cs - 4, cs - 4);
+                else
+                {
+                    // Бонусы (просто цветные кружочки для отличия)
+                    Color col = f.Type == FoodType.Golden ? Color.Gold :
+                                f.Type == FoodType.Freeze ? Color.Cyan :
+                                f.Type == FoodType.Ghost ? Color.Violet : Color.Silver;
+                    var b = new SolidBrush(col);
+                    g.FillEllipse(b, fx + 4, fy + 4, cs - 8, cs - 8);
+                }
             }
 
-            // Змейка
-            for (int i = 0; i < _engine.Snake.Body.Count; i++)
+            // 5. Рисуем змейку
+            Color snakeColor = Color.FromArgb(70, 116, 233); // Синий цвет (как на фото)
+
+            for (int i = _engine.Snake.Body.Count - 1; i >= 0; i--)
             {
                 var s = _engine.Snake.Body[i];
-                Color col = i == 0 ? Color.Yellow : Color.Green;
-                if (_engine.Snake.GhostMode) col = Color.FromArgb(150, col);
-                var b = new SolidBrush(col);
-                g.FillRectangle(b, offX + s.X * cs + 1, offY + s.Y * cs + 1, cs - 2, cs - 2);
+                int sx = offX + s.X * cs;
+                int sy = offY + s.Y * cs;
+
+                // Если включен режим призрака, делаем змейку полупрозрачной
+                Color currentColor = _engine.Snake.GhostMode ? Color.FromArgb(150, snakeColor) : snakeColor;
+
+                using (var b = new SolidBrush(currentColor))
+                {
+                    if (i == 0) // Голова змейки
+                    {
+                        // Рисуем голову с закруглениями
+                        g.FillRectangle(b, sx + 1, sy + 1, cs - 2, cs - 2);
+                        DrawSnakeEyes(g, sx, sy, cs); // Рисуем глазки
+                    }
+                    else // Тело
+                    {
+                        g.FillRectangle(b, sx + 1, sy + 1, cs - 2, cs - 2);
+                    }
+                }
             }
 
-            if (_engine.GameOver || _engine.Win)
+            // 6. Оверлей (Пауза или Конец игры)
+            if (_engine.GameOver || _engine.Win || _paused)
             {
-                var b = new SolidBrush(Color.FromArgb(180, 0, 0, 0));
-                g.FillRectangle(b, 0, 0, gamePanel.ClientSize.Width, gamePanel.ClientSize.Height);
-                string msg = _engine.Win ? "ПОБЕДА!" : "ИГРА ОКОНЧЕНА";
-                var fnt = new Font("Consolas", 24F, FontStyle.Bold);
+                var overlay = new SolidBrush(Color.FromArgb(150, 0, 0, 0));
+                g.FillRectangle(overlay, 0, 0, gamePanel.ClientSize.Width, gamePanel.ClientSize.Height);
+
+                string msg = _paused ? "ПАУЗА" : (_engine.Win ? "ПОБЕДА!" : "ИГРА ОКОНЧЕНА");
+                var fnt = new Font("Segoe UI", 36F, FontStyle.Bold);
                 var size = g.MeasureString(msg, fnt);
                 g.DrawString(msg, fnt, Brushes.White,
                     (gamePanel.ClientSize.Width - size.Width) / 2,
                     (gamePanel.ClientSize.Height - size.Height) / 2);
             }
+        }
+
+        // ==========================================
+        // Вспомогательные методы для красивой графики
+        // ==========================================
+
+        private void DrawApple(Graphics g, int x, int y, int size)
+        {
+            // Тень яблока
+            using (var shadow = new SolidBrush(Color.FromArgb(50, 0, 0, 0)))
+                g.FillEllipse(shadow, x + 4, y + size / 2, size - 8, size - size / 3);
+
+            // Красное тело
+            using (var red = new SolidBrush(Color.FromArgb(230, 40, 40)))
+                g.FillEllipse(red, x + 4, y + 4, size - 8, size - 8);
+
+            // Веточка (коричневая палочка)
+            using (var brown = new Pen(Color.FromArgb(100, 50, 20), 2))
+                g.DrawLine(brown, x + size / 2, y + size / 3, x + size / 2 + 3, y + 2);
+
+            // Зеленый листик
+            using (var green = new SolidBrush(Color.FromArgb(50, 180, 50)))
+                g.FillEllipse(green, x + size / 2 + 2, y + 2, size / 3, size / 5);
+        }
+
+        private void DrawSnakeEyes(Graphics g, int x, int y, int size)
+        {
+            int eyeSize = size / 3;
+            int pupilSize = eyeSize / 2;
+            int offset = size / 5;
+
+            int eye1X = x + offset;
+            int eye1Y = y + offset;
+            int eye2X = x + size - offset - eyeSize;
+            int eye2Y = y + offset;
+
+            // Смещаем глазки в зависимости от направления
+            if (_engine.Snake.Direction == SnakeDirection.Left)
+            {
+                eye1X = x + 2; eye2X = x + size / 2 - 2;
+            }
+            else if (_engine.Snake.Direction == SnakeDirection.Right)
+            {
+                eye1X = x + size / 2; eye2X = x + size - eyeSize - 2;
+            }
+            else if (_engine.Snake.Direction == SnakeDirection.Down)
+            {
+                eye1Y = y + size / 2; eye2Y = y + size - eyeSize - 2;
+            }
+
+            var white = new SolidBrush(Color.White);
+            var black = new SolidBrush(Color.Black);
+
+            // Левый глаз
+            g.FillEllipse(white, eye1X, eye1Y, eyeSize, eyeSize);
+            g.FillEllipse(black, eye1X + pupilSize / 2, eye1Y + pupilSize / 2, pupilSize, pupilSize);
+
+            // Правый глаз
+            g.FillEllipse(white, eye2X, eye2Y, eyeSize, eyeSize);
+            g.FillEllipse(black, eye2X + pupilSize / 2, eye2Y + pupilSize / 2, pupilSize, pupilSize);
         }
     }
 }

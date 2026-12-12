@@ -47,6 +47,7 @@ namespace Zmeika
             this.tableLayout.Controls.Add(this.lblHelp, 0, 2);
 
             // panelTop
+            this.panelTop.BackColor = System.Drawing.Color.FromArgb(87, 138, 52); // Темно-зеленый (как на фото)
             this.panelTop.Controls.Add(this.lblStatus);
             this.panelTop.Controls.Add(this.lblInfo);
             this.panelTop.Controls.Add(this.lblScore);
@@ -54,33 +55,34 @@ namespace Zmeika
 
             // lblScore
             this.lblScore.AutoSize = true;
-            this.lblScore.Font = new System.Drawing.Font("Consolas", 24F, System.Drawing.FontStyle.Bold);
+            this.lblScore.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold); // Красивый шрифт
             this.lblScore.ForeColor = System.Drawing.Color.White;
             this.lblScore.Location = new System.Drawing.Point(20, 15);
-            this.lblScore.Text = "Счёт: 0";
+            this.lblScore.Text = "🍎 0"; // Яблочко вместо слова "Счёт"
 
-            // lblInfo
+            // lblInfo (Показывает уровень/сложность)
             this.lblInfo.AutoSize = true;
-            this.lblInfo.Font = new System.Drawing.Font("Consolas", 18F);
-            this.lblInfo.ForeColor = System.Drawing.Color.LightGray;
-            this.lblInfo.Location = new System.Drawing.Point(300, 20);
+            this.lblInfo.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            this.lblInfo.ForeColor = System.Drawing.Color.FromArgb(200, 220, 180);
+            this.lblInfo.Location = new System.Drawing.Point(300, 22);
 
-            // lblStatus
+            // lblStatus (Показывает Паузу или Конец игры)
             this.lblStatus.Dock = System.Windows.Forms.DockStyle.Right;
-            this.lblStatus.Font = new System.Drawing.Font("Consolas", 20F, System.Drawing.FontStyle.Bold);
-            this.lblStatus.ForeColor = System.Drawing.Color.Yellow;
+            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblStatus.ForeColor = System.Drawing.Color.White;
             this.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.lblStatus.Padding = new System.Windows.Forms.Padding(0, 0, 30, 0);
 
             // gamePanel
-            this.gamePanel.BackColor = System.Drawing.Color.Black;
+            this.gamePanel.BackColor = System.Drawing.Color.FromArgb(170, 215, 81); // Светло-зеленый фон
             this.gamePanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gamePanel.Paint += new System.Windows.Forms.PaintEventHandler(this.gamePanel_Paint);
 
             // lblHelp
             this.lblHelp.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblHelp.Font = new System.Drawing.Font("Consolas", 14F);
-            this.lblHelp.ForeColor = System.Drawing.Color.LightGray;
+            this.lblHelp.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblHelp.ForeColor = System.Drawing.Color.FromArgb(200, 200, 200);
+            this.lblHelp.BackColor = System.Drawing.Color.FromArgb(50, 50, 50);
             this.lblHelp.Text = "Стрелки/WASD — движение, ESC — пауза/выход, Q — в меню";
             this.lblHelp.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
