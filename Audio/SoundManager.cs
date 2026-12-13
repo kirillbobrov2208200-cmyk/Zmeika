@@ -1,94 +1,95 @@
 ﻿using System;
 using System.IO;
-using System.Media;
-using Zmeika.Data;
+using System.Windows.Media;
+using Zmeika.Data; // Подключаем WPF для звука
 
-namespace Zmeika.Audio // Убедитесь, что namespace совпадает с вашим
+namespace Zmeika.Audio
 {
-    /// <summary>Менеджер звука: разделяет фоновую музыку и эффекты.</summary>
+    /// <summary>Менеджер звука на базе WPF MediaPlayer (позволяет играть музыку и эффекты одновременно).</summary>
     public class SoundManager : IDisposable
     {
         private readonly SaveData _data;
-        private readonly SoundPlayer _bgmPlayer; // Плеер ТОЛЬКО для фоновой музыки
-        private string _bgmPath;
+        private readonly MediaPlayer _bgmPlayer;
+        private readonly string _basePath;
 
         /// <summary>Создаёт менеджер звука.</summary>
         /// <param name="data">Данные сохранения с настройками.</param>
         public SoundManager(SaveData data)
         {
             _data = data;
-            _bgmPlayer = new SoundPlayer();
+            _basePath = AppDomain.CurrentDomain.BaseDirectory;
+            _bgmPlayer = new MediaPlayer();
+
+            // Зацикливаем фоновую музыку
+            _bgmPlayer.MediaEnded += (s, e) =>
+            {
+                _bgmPlayer.Position = TimeSpan.Zero;
+                _bgmPlayer.Play();
+            };
         }
 
         private bool Enabled => _data.Settings.SoundEnabled;
-        private int Volume => (int)(_data.Settings.Volume * 100); // Громкость от 0 до 100
+        private double Volume => _data.Settings.Volume;
 
         /// <summary>Запускает фоновую музыку (зациклено).</summary>
-        /// <param name="filePath">Путь к WAV файлу.</param>
-        public void StartMusic(string filePath)
+        public void StartMusic(string relativePath)
         {
             if (!Enabled) return;
             try
             {
-                _bgmPath = filePath;
-                _bgmPlayer.SoundLocation = _bgmPath;
-                // Используем PlayLooping для бесконечного повтора
-                _bgmPlayer.PlayLooping();
+                string fullPath = Path.Combine(_basePath, relativePath);
+                if (!File.Exists(fullPath)) return;
+
+                _bgmPlayer.Open(new Uri(fullPath));
+                _bgmPlayer.Volume = Volume;
+                _bgmPlayer.Play();
             }
-            catch { /* Игнорируем ошибки, если файла нет */ }
+            catch { }
         }
 
         /// <summary>Останавливает фоновую музыку.</summary>
         public void StopMusic()
         {
-            try { _bgmPlayer.Stop(); } catch { }
+            try
+            {
+                _bgmPlayer.Stop();
+                _bgmPlayer.Close();
+            }
+            catch { }
         }
 
-        // === МЕТОДЫ ДЛЯ ЗВУКОВЫХ ЭФФЕКТОВ ===
-        // Каждый вызов создаёт временный плеер, который не мешает BGM.
-
-        /// <summary>Звук поедания обычной еды.</summary>
         public void PlayEat() => PlaySound("Sounds/eat.wav");
-
-        /// <summary>Звук подбора бонуса.</summary>
         public void PlayBonus() => PlaySound("Sounds/bonus.wav");
-
-        /// <summary>Звук столкновения (проигрыш).</summary>
         public void PlayLose() => PlaySound("Sounds/lose.wav");
-
-        /// <summary>Звук победы.</summary>
         public void PlayWin() => PlaySound("Sounds/win.wav");
-
-        /// <summary>Звук поворота (если есть).</summary>
         public void PlayTurn() => PlaySound("Sounds/turn.wav");
-
-        /// <summary>Звук входа в портал.</summary>
         public void PlayPortal() => PlaySound("Sounds/portal.wav");
 
-        // Вспомогательный метод для проигрывания эффектов
+        /// <summary>Проигрывает короткий звуковой эффект, не прерывая фоновую музыку.</summary>
         private void PlaySound(string relativePath)
         {
             if (!Enabled) return;
             try
             {
-                string fullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativePath);
-                if (!File.Exists(fullPath)) return; // Если файла нет, ничего не делаем
+                string fullPath = Path.Combine(_basePath, relativePath);
+                if (!File.Exists(fullPath)) return;
 
-                // Создаём временный плеер. Он проиграет звук и будет удалён сборщиком мусора.
-                // Это не затронет _bgmPlayer.
-                using (var effectPlayer = new SoundPlayer(fullPath))
-                {
-                    effectPlayer.Play(); // Play() не блокирует интерфейс
-                }
+                // Создаём временный плеер для эффекта
+                var effectPlayer = new MediaPlayer();
+                effectPlayer.Open(new Uri(fullPath));
+                effectPlayer.Volume = Volume;
+                effectPlayer.Play();
+
+                // Автоматически освобождаем память, когда звук доиграет
+                effectPlayer.MediaEnded += (s, e) => effectPlayer.Close();
             }
             catch { }
         }
 
-        /// <summary>Освобождает ресурсы (вызывать при закрытии игры).</summary>
+        /// <summary>Освобождает ресурсы.</summary>
         public void Dispose()
         {
             StopMusic();
-            _bgmPlayer?.Dispose();
         }
     }
 }

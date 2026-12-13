@@ -37,7 +37,10 @@ namespace Zmeika
 
         private void SetupEngine()
         {
+            // Запускаем музыку заново (если она была остановлена) 
+            // или продолжаем, если это первый запуск.
             _sound.StartMusic("Sounds/bgm.wav");
+
             _engine = new GameEngine(_level, _save.Settings);
             _engine.FoodEaten += OnFoodEaten;
             _engine.PortalUsed += () => _sound.PlayPortal();
@@ -136,7 +139,10 @@ namespace Zmeika
 
         private void OnGameEnded()
         {
-            // 1. Проигрываем звук и разблокируем уровни
+            // 1. Останавливаем фоновую музыку
+            _sound.StopMusic();
+
+            // 2. Проигрываем звук и разблокируем уровни
             if (_engine.Win)
             {
                 _sound.PlayWin();
@@ -145,22 +151,19 @@ namespace Zmeika
             }
             else
             {
-                _sound.PlayLose(); // Используем PlayLose вместо PlayCrash
+                _sound.PlayLose();
             }
 
-            // 2. Сохраняем рекорд
+            // 3. Сохраняем рекорд
             if (_engine.Score > _save.BestScore)
                 _save.BestScore = _engine.Score;
 
             SaveManager.Save(_save);
 
-            // 3. Останавливаем игру и обновляем интерфейс
+            // 4. Останавливаем игру и обновляем интерфейс
             gameTimer.Stop();
             UpdateScoreLabel();
-
-            // Подсказка для игрока (ESC теперь работает как выход, как мы настроили ранее)
-            lblStatus.Text = _engine.Win ? "ПОБЕДА! (ESC — выход)" : "ИГРА ОКОНЧЕНА (ESC)";
-
+            lblStatus.Text = _engine.Win ? "ПОБЕДА! (F5 — рестарт, ESC — выход)" : "ИГРА ОКОНЧЕНА (F5 — рестарт, ESC — выход)";
             gamePanel.Invalidate();
         }
         protected override void OnFormClosing(FormClosingEventArgs e)
