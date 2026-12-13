@@ -105,7 +105,8 @@
             this.ClientSize = new System.Drawing.Size(1024, 768);
             this.Controls.Add(this.mainLayout);
             this.BackColor = System.Drawing.Color.FromArgb(87, 138, 52); // Темно-зеленый
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None; // Убирает рамки
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.KeyPreview = true;
             this.Name = "SettingsForm";
             this.Text = "Настройки";
