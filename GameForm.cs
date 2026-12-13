@@ -33,11 +33,11 @@ namespace Zmeika
             _sound = new SoundManager(save);
             SetupEngine();
             lblInfo.Text = _level.Name;
-            _sound.StartMusic();
         }
 
         private void SetupEngine()
         {
+            _sound.StartMusic("Sounds/bgm.wav");
             _engine = new GameEngine(_level, _save.Settings);
             _engine.FoodEaten += OnFoodEaten;
             _engine.PortalUsed += () => _sound.PlayPortal();
@@ -128,27 +128,45 @@ namespace Zmeika
 
         private void OnFoodEaten(FoodType type)
         {
-            if (type == FoodType.Normal) _sound.PlayEat();
-            else _sound.PlayBonus();
+            if (type == FoodType.Normal)
+                _sound.PlayEat();
+            else
+                _sound.PlayBonus();
         }
 
         private void OnGameEnded()
         {
+            // 1. Проигрываем звук и разблокируем уровни
             if (_engine.Win)
             {
                 _sound.PlayWin();
                 if (_levelIndex == 0 && _save.UnlockedLevel < 2) _save.UnlockedLevel = 2;
                 else if (_levelIndex == 1 && _save.UnlockedLevel < 3) _save.UnlockedLevel = 3;
             }
-            else _sound.PlayCrash();
+            else
+            {
+                _sound.PlayLose(); // Используем PlayLose вместо PlayCrash
+            }
 
-            if (_engine.Score > _save.BestScore) _save.BestScore = _engine.Score;
+            // 2. Сохраняем рекорд
+            if (_engine.Score > _save.BestScore)
+                _save.BestScore = _engine.Score;
+
             SaveManager.Save(_save);
 
+            // 3. Останавливаем игру и обновляем интерфейс
             gameTimer.Stop();
             UpdateScoreLabel();
-            lblStatus.Text = _engine.Win ? "ПОБЕДА! (ESC — выход)" : "ИГРА ОКОНЧЕНА (F5)";
+
+            // Подсказка для игрока (ESC теперь работает как выход, как мы настроили ранее)
+            lblStatus.Text = _engine.Win ? "ПОБЕДА! (ESC — выход)" : "ИГРА ОКОНЧЕНА (ESC)";
+
             gamePanel.Invalidate();
+        }
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            _sound.Dispose(); // Останавливаем BGM и освобождаем ресурсы
+            base.OnFormClosing(e);
         }
 
         private void gamePanel_Paint(object sender, PaintEventArgs e)
@@ -162,7 +180,7 @@ namespace Zmeika
             int offX = (gamePanel.ClientSize.Width - cs * _level.GridWidth) / 2;
             int offY = (gamePanel.ClientSize.Height - cs * _level.GridHeight) / 2;
 
-            // 1. Рисуем шахматный фон (как в Google Snake)
+            // 1. Рисуем шахматный фон 
             Color color1 = Color.FromArgb(170, 215, 81);  // Светло-зеленый
             Color color2 = Color.FromArgb(162, 209, 73);  // Чуть темнее
 
@@ -219,7 +237,7 @@ namespace Zmeika
             }
 
             // 5. Рисуем змейку
-            Color snakeColor = Color.FromArgb(70, 116, 233); // Синий цвет (как на фото)
+            Color snakeColor = Color.FromArgb(70, 116, 233); // Синий цвет 
 
             for (int i = _engine.Snake.Body.Count - 1; i >= 0; i--)
             {

@@ -62,6 +62,9 @@ namespace Zmeika.Audio // Убедитесь, что namespace совпадае�
         /// <summary>Звук поворота (если есть).</summary>
         public void PlayTurn() => PlaySound("Sounds/turn.wav");
 
+        /// <summary>Звук входа в портал.</summary>
+        public void PlayPortal() => PlaySound("Sounds/portal.wav");
+
         // Вспомогательный метод для проигрывания эффектов
         private void PlaySound(string relativePath)
         {
